@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { CASE_STUDIES } from "../data/asImprim";
+
+const categories = ["Tout", "Grand Format", "UV-DTF", "DTF Textile", "Conception Graphique"];
+---
+
+<Layout
+  title="Réalisations & Études de cas | A.S IMPRIM"
+  description="Découvrez nos réalisations en impression grand format, UV-DTF 3D, DTF textile et conception graphique pour entreprises, ONG, sous-traitants et particuliers."
+>
+  <section class="border-b border-neutral-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <SectionHeading
+        eyebrow="Preuves par l'exemple"
+        title="Des projets concrets livrés avec exigence colorimétrique"
+        description="Chaque réalisation répond à une contrainte précise : visibilité extérieure, tenue au lavage, délai de campagne ou respect strict d'une charte."
+      />
+
+      <!-- Interactive filter bar -->
+      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrer par expertise">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter={cat}
+              class:list={[
+                "filter-btn rounded-full border px-4 py-2 text-xs font-semibold transition",
+                idx === 0
+                  ? "border-neutral-950 bg-neutral-950 text-white"
+                  : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-[#009fe3] hover:text-[#009fe3]",
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual gallery preview -->
+  <section class="mx-auto max-w-7xl px-6 pt-14">
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+        <img
+          src="/images/uv-dtf-showcase.jpg"
+          alt="Exemples de marquages UV-DTF 3D et DTF textile"
+          class="aspect-[4/3] w-full object-cover"
+          loading="lazy"
+        />
+        <div class="p-4">
+          <p class="font-mono text-[11px] text-[#e6007e] uppercase">UV-DTF &amp; DTF Textile</p>
+          <p class="mt-1 text-sm font-semibold text-neutral-950">Relief vernis sélectif &amp; précision textile</p>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+        <img
+          src="/images/studio-prepresse.jpg"
+          alt="Contrôle prépresse et colorimétrie CMJN"
+          class="aspect-[4/3] w-full object-cover"
+          loading="lazy"
+        />
+        <div class="p-4">
+          <p class="font-mono text-[11px] text-[#009fe3] uppercase">Conception &amp; Prépresse</p>
+          <p class="mt-1 text-sm font-semibold text-neutral-950">Épreuves calibrées &amp; nuanciers validés</p>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+        <img
+          src="/images/materiel-showroom.jpg"
+          alt="Supports grand format et production atelier"
+          class="aspect-[4/3] w-full object-cover"
+          loading="lazy"
+        />
+        <div class="p-4">
+          <p class="font-mono text-[11px] text-neutral-700 uppercase">Grand Format &amp; Équipements</p>
+          <p class="mt-1 text-sm font-semibold text-neutral-950">Signalétique événementielle &amp; showroom</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Grid -->
+  <section class="mx-auto max-w-7xl px-6 py-16">
+    <div id="case-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        CASE_STUDIES.map((study) => (
+          <article
+            data-category={study.category}
+            class="case-card flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-7 shadow-xs transition hover:shadow-md"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-cyan-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#009fe3]">
+                  {study.category}
+                </span>
+                <span class="rounded-full border border-neutral-200 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600">
+                  {study.clientType}
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-xl font-bold text-neutral-950">{study.title}</h3>
+
+              <div class="mt-4 space-y-3 text-sm">
+                <div>
+                  <p class="font-mono text-[11px] font-semibold text-neutral-500 uppercase">Défi client</p>
+                  <p class="mt-1 leading-relaxed text-neutral-600">{study.challenge}</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[11px] font-semibold text-neutral-500 uppercase">Solution A.S IMPRIM</p>
+                  <p class="mt-1 leading-relaxed text-neutral-800">{study.solution}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between border-t border-neutral-100 pt-4">
+              <span class="font-mono text-xs font-medium text-neutral-700">{study.colorSpec}</span>
+              <a
+                href={`/contact?service=${encodeURIComponent(study.category)}#devis`}
+                class="text-xs font-semibold text-[#009fe3] hover:text-neutral-950"
+              >
+                Projet similaire →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBanner />
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const cards = document.querySelectorAll<HTMLElement>(".case-card");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.filter ?? "Tout";
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("bg-neutral-950", active);
+        b.classList.toggle("border-neutral-950", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("bg-neutral-50", !active);
+        b.classList.toggle("border-neutral-200", !active);
+        b.classList.toggle("text-neutral-700", !active);
+      });
+
+      cards.forEach((card) => {
+        const match = target === "Tout" || card.dataset.category === target;
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+</script>

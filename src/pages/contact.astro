@@ -1,0 +1,299 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { SITE_META } from "../data/asImprim";
+---
+
+<Layout
+  title="Contact & Demande de Devis | A.S IMPRIM"
+  description="Parlez-nous de votre projet d'impression grand format, UV-DTF, DTF, conception graphique ou achat de matériel. Réponse rapide et accompagnement personnalisé."
+>
+  <section class="border-b border-neutral-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <SectionHeading
+        eyebrow="Cadrage & Devis"
+        title="Parlons de votre projet et concrétisons votre idée"
+        description="Remplissez ce brief guidé en moins de 2 minutes. Même si votre fichier n'est pas encore prêt, indiquez-nous simplement votre objectif."
+      />
+    </div>
+  </section>
+
+  <section id="devis" class="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-12">
+    <!-- Structured Quote Form -->
+    <div class="lg:col-span-7">
+      <form
+        id="quote-form"
+        class="rounded-3xl border border-neutral-200 bg-white p-7 shadow-xs md:p-9"
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="client-profile" class="block text-xs font-bold text-neutral-700 uppercase">
+              Vous êtes *
+            </label>
+            <select
+              id="client-profile"
+              name="clientProfile"
+              required
+              class="mt-2 w-full rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 focus:border-[#009fe3] focus:bg-white focus:outline-none"
+            >
+              <option value="Entreprise">Entreprise / Marque</option>
+              <option value="ONG">ONG / Institution</option>
+              <option value="Sous-traitant">Sous-traitant / Atelier partenaire</option>
+              <option value="Particulier">Particulier / Créateur</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="service-type" class="block text-xs font-bold text-neutral-700 uppercase">
+              Pôle concerné *
+            </label>
+            <select
+              id="service-type"
+              name="serviceType"
+              required
+              class="mt-2 w-full rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-3 text-sm text-neutral-950 focus:border-[#009fe3] focus:bg-white focus:outline-none"
+            >
+              <option value="Impression Grand Format">Impression Grand Format</option>
+              <option value="Transfert UV-DTF">Transfert UV-DTF (objets / rigides)</option>
+              <option value="DTF Textile">DTF Textile (vêtements / au mètre)</option>
+              <option value="Conception Graphique">Conception Graphique &amp; Prépresse</option>
+              <option value="Vente de Matériels">Achat de Matériels / Consommables</option>
+              <option value="Accompagnement Multi-supports">Projet complet multi-supports</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="full-name" class="block text-xs font-bold text-neutral-700 uppercase">
+              Nom complet / Organisation *
+            </label>
+            <input
+              id="full-name"
+              name="fullName"
+              type="text"
+              required
+              placeholder="Ex : Nadia K. — ONG Horizon"
+              class="mt-2 w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm focus:border-[#009fe3] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="phone" class="block text-xs font-bold text-neutral-700 uppercase">
+              Téléphone / WhatsApp *
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              required
+              placeholder="+223 ..."
+              class="mt-2 w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm focus:border-[#009fe3] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-xs font-bold text-neutral-700 uppercase">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="vous@exemple.com"
+              class="mt-2 w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm focus:border-[#009fe3] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="file-status" class="block text-xs font-bold text-neutral-700 uppercase">
+              État de votre visuel
+            </label>
+            <select
+              id="file-status"
+              name="fileStatus"
+              class="mt-2 w-full rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-3 text-sm focus:border-[#009fe3] focus:bg-white focus:outline-none"
+            >
+              <option value="Fichier prêt à imprimer (PDF/AI/PNG HD)">Fichier prêt à imprimer</option>
+              <option value="Fichier à vérifier / améliorer">J'ai un fichier mais il faut le vérifier</option>
+              <option value="Conception complète à créer">J'ai une idée, pas encore de visuel</option>
+              <option value="Non applicable (achat matériel)">Non applicable (achat matériel)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label for="project-details" class="block text-xs font-bold text-neutral-700 uppercase">
+            Détails du projet (supports, dimensions, quantités, couleurs souhaitées, délai) *
+          </label>
+          <textarea
+            id="project-details"
+            name="details"
+            rows="4"
+            required
+            placeholder="Ex : 50 tee-shirts coton noir marquage DTF cœur + dos pour un séminaire, charte bleu cyan #009fe3, besoin pour le 20 du mois."
+            class="mt-2 w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm focus:border-[#009fe3] focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded-xl bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#009fe3]"
+          >
+            Préparer ma demande de devis
+          </button>
+          <p class="text-xs text-neutral-500">
+            Réponse &amp; premier cadrage technique sous 24h ouvrées.
+          </p>
+        </div>
+
+        <!-- Instant structured preview & direct send actions -->
+        <div
+          id="quote-confirmation"
+          class="mt-6 hidden rounded-2xl border border-cyan-200 bg-cyan-50/70 p-6"
+          role="status"
+          aria-live="polite"
+        >
+          <p class="font-mono text-xs font-bold text-[#009fe3] uppercase">
+            Brief structuré prêt à transmettre
+          </p>
+          <p class="mt-2 text-sm text-neutral-800">
+            Votre récapitulatif est prêt. Choisissez votre canal préféré pour l'envoyer immédiatement à
+            l'équipe A.S IMPRIM :
+          </p>
+          <pre
+            id="quote-summary"
+            class="mt-3 overflow-x-auto rounded-xl border border-cyan-100 bg-white p-4 font-mono text-xs whitespace-pre-wrap text-neutral-800"
+          ></pre>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a
+              id="whatsapp-send"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
+            >
+              Envoyer sur WhatsApp
+            </a>
+            <a
+              id="email-send"
+              href="#"
+              class="inline-flex items-center rounded-xl bg-neutral-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#009fe3]"
+            >
+              Envoyer par Email
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Direct contact & color tips sidebar -->
+    <aside class="space-y-6 lg:col-span-5">
+      <div class="rounded-3xl border border-neutral-200 bg-white p-7">
+        <p class="font-mono text-xs font-semibold text-[#009fe3] uppercase">Coordonnées directes</p>
+        <h2 class="mt-2 text-xl font-bold text-neutral-950">Échanger avec un conseiller technique</h2>
+
+        <dl class="mt-6 space-y-4 text-sm">
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="text-xs text-neutral-500 uppercase">Atelier &amp; Accueil</dt>
+            <dd class="mt-1 font-medium text-neutral-900">{SITE_META.address}</dd>
+          </div>
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="text-xs text-neutral-500 uppercase">Horaires</dt>
+            <dd class="mt-1 font-medium text-neutral-900">{SITE_META.hours}</dd>
+          </div>
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="text-xs text-neutral-500 uppercase">Téléphone / WhatsApp</dt>
+            <dd class="mt-1 font-medium text-neutral-900">{SITE_META.phone}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-neutral-500 uppercase">Email</dt>
+            <dd class="mt-1 font-medium text-neutral-900">{SITE_META.email}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rounded-3xl bg-neutral-950 p-7 text-white">
+        <p class="font-mono text-xs text-cyan-400 uppercase">Conseil Prépresse Rapide</p>
+        <h3 class="mt-2 text-lg font-bold">Comment préparer vos fichiers ?</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-neutral-300">
+          <li>• Privilégiez les formats vectoriels (<code class="text-cyan-300">PDF, AI, SVG</code>) pour vos logos.</li>
+          <li>• Pour les images, visez <code class="text-cyan-300">300 dpi</code> à taille réelle (ou 150 dpi en très grand format).</li>
+          <li>• Indiquez vos codes couleurs (<code class="text-cyan-300">CMJN / Pantone / Hex</code>) si vous avez une charte.</li>
+          <li>• Pas de fichier ? Nous le concevons ou le vectorisons pour vous.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+</Layout>
+
+<script define:vars={{ contactEmail: SITE_META.email, whatsappBase: SITE_META.whatsapp }}>
+  const params = new URLSearchParams(window.location.search);
+  const serviceSelect = document.getElementById("service-type");
+  const profileSelect = document.getElementById("client-profile");
+  const detailsInput = document.getElementById("project-details");
+
+  const serviceParam = params.get("service")?.toLowerCase() ?? "";
+  const typeParam = params.get("type")?.toLowerCase() ?? "";
+  const clientParam = params.get("client")?.toLowerCase() ?? "";
+  const itemParam = params.get("item") ?? "";
+
+  if (serviceSelect instanceof HTMLSelectElement) {
+    if (typeParam === "materiel") {
+      serviceSelect.value = "Vente de Matériels";
+    } else if (serviceParam.includes("grand")) {
+      serviceSelect.value = "Impression Grand Format";
+    } else if (serviceParam.includes("uv")) {
+      serviceSelect.value = "Transfert UV-DTF";
+    } else if (serviceParam.includes("dtf")) {
+      serviceSelect.value = "DTF Textile";
+    } else if (serviceParam.includes("conception")) {
+      serviceSelect.value = "Conception Graphique";
+    }
+  }
+
+  if (profileSelect instanceof HTMLSelectElement) {
+    if (clientParam.includes("ong")) profileSelect.value = "ONG";
+    else if (clientParam.includes("sous")) profileSelect.value = "Sous-traitant";
+    else if (clientParam.includes("particulier")) profileSelect.value = "Particulier";
+    else if (clientParam.includes("entreprise")) profileSelect.value = "Entreprise";
+  }
+
+  if (detailsInput instanceof HTMLTextAreaElement && itemParam) {
+    detailsInput.value = `Demande d'information et devis proforma pour : ${itemParam}\n`;
+  }
+
+  const form = document.getElementById("quote-form");
+  const confirmation = document.getElementById("quote-confirmation");
+  const summaryEl = document.getElementById("quote-summary");
+  const waBtn = document.getElementById("whatsapp-send");
+  const mailBtn = document.getElementById("email-send");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!(form instanceof HTMLFormElement)) return;
+    const data = new FormData(form);
+
+    const summary = [
+      `DEMANDE DE DEVIS — A.S IMPRIM`,
+      `Profil : ${data.get("clientProfile")}`,
+      `Pôle : ${data.get("serviceType")}`,
+      `Nom / Org : ${data.get("fullName")}`,
+      `Téléphone : ${data.get("phone")}`,
+      `Email : ${data.get("email") || "Non renseigné"}`,
+      `État du fichier : ${data.get("fileStatus")}`,
+      `Détails : ${data.get("details")}`,
+    ].join("\n");
+
+    if (summaryEl) summaryEl.textContent = summary;
+    if (waBtn instanceof HTMLAnchorElement) {
+      waBtn.href = `${whatsappBase}?text=${encodeURIComponent(summary)}`;
+    }
+    if (mailBtn instanceof HTMLAnchorElement) {
+      mailBtn.href = `mailto:${contactEmail}?subject=${encodeURIComponent(
+        `[Devis A.S IMPRIM] ${data.get("serviceType")} - ${data.get("fullName")}`
+      )}&body=${encodeURIComponent(summary)}`;
+    }
+    confirmation?.classList.remove("hidden");
+    confirmation?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+</script>

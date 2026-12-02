@@ -1,0 +1,77 @@
+---
+import { SITE_META } from "../data/asImprim";
+---
+
+<footer class="border-t border-neutral-800 bg-neutral-950 text-white">
+  <div class="mx-auto max-w-7xl px-6 py-16">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <a href="/" class="inline-flex items-center gap-2 text-2xl font-black tracking-tight">
+          <span>A.S</span>
+          <span class="text-[#009fe3]">IMPRIM</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-neutral-400">
+          Impression grand format, UV-DTF, DTF textile, conception graphique et vente de matériels
+          calibrés. Nous donnons vie à vos idées avec une fidélité couleur irréprochable.
+        </p>
+        <div class="mt-6 flex items-center gap-2">
+          <span class="h-3 w-3 rounded-full bg-[#009fe3]" title="Cyan"></span>
+          <span class="h-3 w-3 rounded-full bg-[#e6007e]" title="Magenta"></span>
+          <span class="h-3 w-3 rounded-full bg-[#ffd500]" title="Jaune"></span>
+          <span class="h-3 w-3 rounded-full border border-neutral-700 bg-neutral-900" title="Noir"></span>
+          <span class="ml-2 font-mono text-xs text-neutral-400">CMJN · Profils ICC maîtrisés</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Expertises</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-neutral-300">
+          <li><a href="/services#grand-format" class="hover:text-[#009fe3]">Impression Grand Format</a></li>
+          <li><a href="/services#uv-dtf" class="hover:text-[#009fe3]">Transfert UV-DTF 3D</a></li>
+          <li><a href="/services#dtf" class="hover:text-[#009fe3]">DTF Textile Haute Définition</a></li>
+          <li><a href="/services#conception-graphique" class="hover:text-[#009fe3]">Conception Graphique &amp; Prépresse</a></li>
+          <li><a href="/materiels" class="hover:text-[#009fe3]">Vente de Matériels &amp; Encres</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Navigation</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-neutral-300">
+          <li><a href="/about" class="hover:text-[#009fe3]">À propos &amp; Méthode</a></li>
+          <li><a href="/realisations" class="hover:text-[#009fe3]">Réalisations</a></li>
+          <li><a href="/services#clienteles" class="hover:text-[#009fe3]">Particuliers, Entreprises, ONG &amp; Sous-traitants</a></li>
+          <li><a href="/contact#devis" class="hover:text-[#009fe3]">Demander un devis</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Atelier &amp; Devis</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-neutral-300">
+          <li>{SITE_META.address}</li>
+          <li>{SITE_META.hours}</li>
+          <li>
+            <a href={`mailto:${SITE_META.email}`} class="hover:text-[#009fe3]">
+              {SITE_META.email}
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${SITE_META.phone.replace(/\s+/g, "")}`} class="hover:text-[#009fe3]">
+              {SITE_META.phone}
+            </a>
+          </li>
+        </ul>
+        <a
+          href="/contact#devis"
+          class="mt-5 inline-flex items-center rounded-lg bg-[#009fe3] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-cyan-500"
+        >
+          Lancer un projet
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-500 sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} A.S IMPRIM. Tous droits réservés.</p>
+      <p class="font-mono">Qualité · Fidélité des couleurs · Accompagnement personnalisé</p>
+    </div>
+  </div>
+</footer>

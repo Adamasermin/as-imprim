@@ -1,0 +1,49 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  theme?: "light" | "dark";
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  theme = "light",
+} = Astro.props;
+---
+
+<div class:list={[align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"]}>
+  <p
+    class:list={[
+      "inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase",
+      theme === "dark" ? "text-cyan-400" : "text-[#009fe3]",
+    ]}
+  >
+    <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+    {eyebrow}
+  </p>
+  <h2
+    class:list={[
+      "mt-3 text-3xl font-bold tracking-tight md:text-4xl",
+      theme === "dark" ? "text-white" : "text-neutral-950",
+    ]}
+  >
+    {title}
+  </h2>
+  {
+    description && (
+      <p
+        class:list={[
+          "mt-4 text-base leading-relaxed",
+          theme === "dark" ? "text-neutral-300" : "text-neutral-600",
+        ]}
+      >
+        {description}
+      </p>
+    )
+  }
+</div>

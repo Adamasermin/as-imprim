@@ -1,0 +1,128 @@
+---
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: "/", label: "Accueil" },
+  { href: "/services", label: "Services" },
+  { href: "/materiels", label: "Matériels" },
+  { href: "/realisations", label: "Réalisations" },
+  { href: "/about", label: "À propos" },
+  { href: "/contact", label: "Contact" },
+];
+
+const isActive = (href: string) =>
+  href === "/" ? pathname === "/" : pathname.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/95 backdrop-blur-md">
+  <div class="cmyk-bar h-1 w-full" aria-hidden="true"></div>
+
+  <nav
+    class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5"
+    aria-label="Navigation principale"
+  >
+    <a href="/" class="group flex items-center gap-2.5 text-xl font-black tracking-tight">
+      <span
+        class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-950 text-white transition group-hover:border-cyan-500"
+        aria-hidden="true"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.75" />
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="#009fe3" stroke-width="1.75" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="2" fill="#e6007e" />
+        </svg>
+      </span>
+      <span class="leading-none">
+        <span class="text-neutral-950">A.S</span>
+        <span class="text-[#009fe3]"> IMPRIM</span>
+        <span class="block font-mono text-[10px] font-medium tracking-widest text-neutral-500 uppercase">
+          Print &amp; Color Studio
+        </span>
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-7 md:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "text-sm font-medium transition-colors",
+              isActive(link.href)
+                ? "text-[#009fe3] font-semibold"
+                : "text-neutral-700 hover:text-neutral-950",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/contact#devis"
+        class="hidden rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#009fe3] sm:inline-flex sm:items-center sm:gap-2"
+      >
+        <span>Demander un devis</span>
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 text-neutral-700 hover:bg-neutral-100 md:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Ouvrir le menu"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-neutral-200 bg-white px-6 py-4 md:hidden">
+    <div class="flex flex-col gap-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "rounded-md px-3 py-2 text-sm font-medium",
+              isActive(link.href)
+                ? "bg-cyan-50 text-[#009fe3] font-semibold"
+                : "text-neutral-700 hover:bg-neutral-50",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contact#devis"
+        class="mt-2 rounded-lg bg-neutral-950 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#009fe3]"
+      >
+        Demander un devis gratuit
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  toggleBtn?.addEventListener("click", () => {
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+    toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+    mobileMenu?.classList.toggle("hidden");
+  });
+</script>

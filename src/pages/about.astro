@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { METHODOLOGY_STEPS } from "../data/asImprim";
+---
+
+<Layout
+  title="À propos & Notre Approche | A.S IMPRIM"
+  description="Découvrez l'ambition et la méthode d'A.S IMPRIM : fidélité des couleurs, maîtrise technique multi-supports et accompagnement humain sur mesure."
+>
+  <section class="border-b border-neutral-200 bg-white py-16 md:py-24">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <SectionHeading
+          eyebrow="Notre identité & vision"
+          title="Plus qu'un prestataire d'impression : un partenaire de concrétisation"
+          description="A.S IMPRIM est né d'un constat simple : trop de clients reçoivent des impressions aux couleurs délavées, mal cadrées ou sur un support inadapté, faute d'un réel échange technique en amont."
+        />
+        <p class="mt-5 text-base leading-relaxed text-neutral-600">
+          Notre ambition est de faire d'<strong class="text-neutral-950">A.S IMPRIM</strong> une référence
+          reconnue dans l'impression et la communication visuelle : un atelier où l'exigence industrielle
+          (calibration ICC, encre certifiée, finition nette) rencontre la proximité humaine.
+        </p>
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
+            <p class="font-mono text-xs text-[#009fe3] uppercase">Engagement 01</p>
+            <p class="mt-1.5 text-base font-bold text-neutral-950">Zéro tirage à l'aveugle</p>
+            <p class="mt-1 text-xs leading-relaxed text-neutral-600">
+              Chaque fichier est inspecté et corrigé avec votre accord avant production.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
+            <p class="font-mono text-xs text-[#e6007e] uppercase">Engagement 02</p>
+            <p class="mt-1.5 text-base font-bold text-neutral-950">Justesse colorimétrique</p>
+            <p class="mt-1 text-xs leading-relaxed text-neutral-600">
+              Vos teintes de marque sont respectées du logo numérique jusqu'au textile ou support rigide.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-3xl border border-neutral-200 shadow-lg">
+          <img
+            src="/images/studio-prepresse.jpg"
+            alt="Poste studio graphique et contrôle colorimétrique chez A.S IMPRIM"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Strategic Pillars -->
+  <section class="mx-auto max-w-7xl px-6 py-20">
+    <SectionHeading
+      eyebrow="Ce qui nous distingue"
+      title="Trois piliers au service de votre image"
+      align="center"
+    />
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-neutral-200 bg-white p-7">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 font-mono text-sm font-bold text-[#009fe3]">
+          C
+        </span>
+        <h3 class="mt-4 text-xl font-bold text-neutral-950">Fidélité des couleurs</h3>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+          Profils ICC dédiés par matière (bâche, vinyle, film DTF, film UV), calibration régulière des
+          têtes et gestion rigoureuse des encres blanches pour des rendus vibrants et constants.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-neutral-200 bg-white p-7">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pink-50 font-mono text-sm font-bold text-[#e6007e]">
+          M
+        </span>
+        <h3 class="mt-4 text-xl font-bold text-neutral-950">Accompagnement personnalisé</h3>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+          Que vous arriviez avec un fichier vectoriel finalisé ou une simple idée sur papier, nous vous
+          aidons à choisir le bon support, à améliorer la lisibilité et à optimiser vos coûts.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-neutral-200 bg-white p-7">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 font-mono text-sm font-bold text-amber-600">
+          J
+        </span>
+        <h3 class="mt-4 text-xl font-bold text-neutral-950">Maîtrise de la chaîne complète</h3>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+          De la conception graphique jusqu'à la vente de machines et consommables, notre double casquette
+          d'imprimeur et d'équipementier garantit des solutions éprouvées sur le terrain.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="border-t border-neutral-200 bg-neutral-950 py-20 text-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <SectionHeading
+        eyebrow="Notre processus"
+        title="Comment se déroule un projet chez A.S IMPRIM ?"
+        theme="dark"
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          METHODOLOGY_STEPS.map((item) => (
+            <div class="rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+              <span class="font-mono text-2xl font-bold text-[#009fe3]">{item.step}</span>
+              <h3 class="mt-3 text-lg font-bold">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-neutral-400">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</Layout>
