@@ -5,6 +5,8 @@ export interface ServicePillar {
   title: string;
   subtitle: string;
   description: string;
+  image: string;
+  imageAlt: string;
   highlights: string[];
   applications: string[];
   specs: { label: string; value: string }[];
@@ -16,8 +18,9 @@ export interface ClientSegment {
   badge: string;
   title: string;
   summary: string;
-  painPoint: string;
   ourAnswer: string;
+  image: string;
+  imageAlt: string;
   deliverables: string[];
 }
 
@@ -26,6 +29,8 @@ export interface EquipmentItem {
   category: "Imprimante" | "Finition" | "Consommable";
   name: string;
   tagline: string;
+  image: string;
+  imageAlt: string;
   specs: string[];
   included: string;
   targetUser: string;
@@ -36,10 +41,19 @@ export interface CaseStudy {
   title: string;
   category: "Grand Format" | "UV-DTF" | "DTF Textile" | "Conception Graphique";
   clientType: "Entreprise" | "ONG" | "Sous-traitant" | "Particulier";
+  image: string;
+  imageAlt: string;
   challenge: string;
   solution: string;
   colorSpec: string;
   accent: "cyan" | "magenta" | "yellow" | "ink";
+}
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  badge: string;
+  caption: string;
 }
 
 export const SITE_META = {
@@ -49,7 +63,7 @@ export const SITE_META = {
   phone: "+223 91 84 80 51",
   whatsapp: "https://wa.me/22391848051",
   address: "Bamako, Mali — Sur rendez-vous & livraison nationale",
-  hours: "Lun – Sam : 08h30 – 20h00",
+  hours: "Lun – Sam : 08h30 – 18h30",
 };
 
 export const SERVICES: ServicePillar[] = [
@@ -58,24 +72,26 @@ export const SERVICES: ServicePillar[] = [
     slug: "grand-format",
     tag: "01 · Signalétique & PLV",
     title: "Impression Grand Format",
-    subtitle: "Visibilité extérieure et intérieure haute tenue, fidèle à votre charte.",
+    subtitle: "Bâches, vinyles, roll-ups & enseignes calibrés CMJN.",
     description:
-      "Bâches, vinyles adhésifs, enseignes, habillage de vitrines et supports d'exposition. Chaque tirage est calibré sur profil ICC dédié pour éviter toute dérive colorimétrique entre votre écran et le terrain.",
+      "Haute résistance UV et fidélité colorimétrique stricte entre votre charte et le rendu grand format.",
+    image: "/images/grand-format-detail.jpg",
+    imageAlt: "Imprimante grand format CMJN produisant une bâche géométrique aux couleurs vives",
     highlights: [
-      "Encres résistantes aux UV et intempéries extérieures",
-      "Découpe numérique précise à la forme (plotter)",
-      "Finitions professionnelles : œillets, ourlets, lamination mate/brillante",
+      "Encres résistantes UV & intempéries",
+      "Découpe plotter précise & lamination",
+      "Finitions : œillets, ourlets, pose rigide",
     ],
     applications: [
-      "Bâches & kakémonos événementiels",
-      "Roll-ups & stands d'exposition",
-      "Vinyles vitrines & marquage véhicules",
-      "Panneaux rigides Forex, Dibond & Plexiglas",
+      "Bâches & kakémonos",
+      "Roll-ups & stands",
+      "Vitrines & véhicules",
+      "Forex, Dibond & Plexiglas",
     ],
     specs: [
-      { label: "Laize max", value: "Jusqu'à 3,20 m" },
-      { label: "Résolution", value: "Jusqu'à 1440 dpi" },
-      { label: "Calibration", value: "Profils ICC / CMJN" },
+      { label: "Laize max", value: "3,20 m" },
+      { label: "Résolution", value: "1440 dpi" },
+      { label: "Couleur", value: "Profils ICC" },
     ],
     accent: "cyan",
   },
@@ -83,25 +99,27 @@ export const SERVICES: ServicePillar[] = [
     id: "uv-dtf",
     slug: "uv-dtf",
     tag: "02 · Objets & Packaging",
-    title: "Transfert UV-DTF",
-    subtitle: "Marquage relief haute brillance sur supports rigides et surfaces complexes.",
+    title: "Transfert UV-DTF 3D",
+    subtitle: "Marquage relief vernis sélectif sur verre, métal, bois & plastique.",
     description:
-      "L'UV-DTF permet de personnaliser directement verre, métal, bois, cuir, plastique ou céramique sans presse à chaud. Idéal pour le branding de coffrets, gourdes, trophées et séries promotionnelles premium.",
+      "Pose à froid sans presse à chaud. Rendu brillant en relief avec blanc couvrant haute densité.",
+    image: "/images/uv-dtf-detail.jpg",
+    imageAlt: "Transfert UV-DTF 3D brillant appliqué sur gourde noire mate et bouteille en verre",
     highlights: [
-      "Rendu vernis sélectif 3D avec blanc couvrant haute densité",
-      "Adhésion durable, résistante aux rayures et à l'eau",
-      "Pose à froid ultra-simple sur surfaces planes ou courbes",
+      "Triple couche : Blanc + CMJN + Vernis 3D",
+      "Anti-rayures, étanche et ultra-adhérent",
+      "Idéal petites séries et coffrets premium",
     ],
     applications: [
-      "Gourdes, mugs, flacons & verres",
-      "Coffrets packaging & étiquettes de luxe",
-      "Trophées, plaques signalétiques & goodies",
-      "Personnalisation de matériel électronique",
+      "Gourdes, mugs & flacons",
+      "Coffrets & packaging luxe",
+      "Trophées & plaques",
+      "Goodies d'entreprise",
     ],
     specs: [
-      { label: "Couches", value: "CMJN + Blanc + Vernis" },
-      { label: "Résistance", value: "Anti-rayures & UV" },
-      { label: "Tirage", value: "À l'unité ou au mètre" },
+      { label: "Couches", value: "CMJN + B + V" },
+      { label: "Tenue", value: "Anti-rayures" },
+      { label: "Tirage", value: "Unité / Mètre" },
     ],
     accent: "magenta",
   },
@@ -110,24 +128,26 @@ export const SERVICES: ServicePillar[] = [
     slug: "dtf",
     tag: "03 · Marquage Textile",
     title: "DTF Textile Haute Définition",
-    subtitle: "Couleurs éclatantes, toucher souple et tenue durable sur tous textiles.",
+    subtitle: "Couleurs éclatantes et toucher souple sur coton, polyester & nylon.",
     description:
-      "Parfait pour les marques de vêtements, uniformes d'entreprise, campagnes associatives et sous-traitants. Nos transferts DTF offrent une finesse de détail irréprochable.",
+      "Finesse de détail extrême sans craquelure au lavage, disponible en pièces finies ou au mètre linéaire.",
+    image: "/images/dtf-products-gallery.jpg",
+    imageAlt: "T-shirts coton, polo et tote-bags personnalisés en transfert DTF haute définition",
     highlights: [
-      "Compatible coton, polyester, mélanges, denim et nylon",
-      "Finesse extrême : micro-typographies et dégradés complexes",
-      "Vente en planches prêtes à presser pour ateliers partenaires",
+      "Compatible tous textiles clairs et foncés",
+      "Détails fins & dégradés complexes nets",
+      "Planches prêtes à presser pour ateliers",
     ],
     applications: [
-      "T-shirts, polos & sweats d'équipe",
-      "Gilets et tenues de mission ONG",
-      "Tote-bags, casquettes & bagagerie",
-      "Production au mètre linéaire pour sous-traitants",
+      "T-shirts, polos & sweats",
+      "Gilets de mission ONG",
+      "Tote-bags & casquettes",
+      "Rouleaux sous-traitance",
     ],
     specs: [
-      { label: "Tenue lavage", value: "40°C – 60°C (retourné)" },
-      { label: "Largeur film", value: "30 cm / 60 cm" },
-      { label: "Temp. presse", value: "180°C · 12 sec" },
+      { label: "Lavage", value: "40°C – 60°C" },
+      { label: "Laize", value: "30 / 60 cm" },
+      { label: "Pressage", value: "155°C · 12s" },
     ],
     accent: "yellow",
   },
@@ -135,27 +155,68 @@ export const SERVICES: ServicePillar[] = [
     id: "conception-graphique",
     slug: "conception-graphique",
     tag: "04 · Studio & Prépresse",
-    title: "Conception Graphique & Accompagnement",
-    subtitle: "De l'idée brute au fichier technique prêt pour une impression sans défaut.",
+    title: "Conception Graphique & Prépresse",
+    subtitle: "De l'idée brute au fichier calibré prêt à imprimer sans défaut.",
     description:
-      "Un mauvais fichier gâche la meilleure machine. Notre studio traduit vos intentions en créations percutantes et vérifie systématiquement la colorimétrie, les fonds perdus et la lisibilité avant production.",
+      "Création visuelle, vectorisation, contrôle technique gratuit et validation BAT avant production.",
+    image: "/images/studio-prepresse.jpg",
+    imageAlt: "Station de conception graphique et prépresse avec double écran calibré et nuanciers CMJN",
     highlights: [
-      "Audit et correction technique des fichiers clients",
-      "Création d'identités visuelles, logos et chartes graphiques",
-      "Mise en page brochures, rapports annuels ONG & catalogues",
+      "Audit fichier & conversion CMJN offerts",
+      "Identités visuelles & chartes graphiques",
+      "Épreuves couleur (BAT) avant tirage",
     ],
     applications: [
-      "Identité visuelle & refonte de logo",
-      "Supports institutionnels & rapports d'activité",
-      "Packaging, étiquettes & maquettes 3D",
-      "Vectorisation et préparation prépresse",
+      "Logos & chartes",
+      "Rapports ONG & catalogues",
+      "Packaging & étiquettes",
+      "Vectorisation HD",
     ],
     specs: [
-      { label: "Contrôle", value: "Fonds perdus & 300 dpi" },
-      { label: "Validation", value: "BAT numérique / physique" },
-      { label: "Format livré", value: "PDF/X, AI, SVG, PNG" },
+      { label: "Contrôle", value: "300 dpi / Bleed" },
+      { label: "Validation", value: "BAT systématique" },
+      { label: "Livrables", value: "PDF/X, AI, SVG" },
     ],
     accent: "ink",
+  },
+];
+
+export const VISUAL_GALLERY: GalleryPhoto[] = [
+  {
+    src: "/images/grand-format-detail.jpg",
+    alt: "Imprimante grand format CMJN en cours de tirage",
+    badge: "Grand Format",
+    caption: "Bâches, vinyles & stands haute définition",
+  },
+  {
+    src: "/images/uv-dtf-detail.jpg",
+    alt: "Gourde et bouteille personnalisées en UV-DTF 3D",
+    badge: "UV-DTF 3D",
+    caption: "Vernis sélectif relief sur verre & métal",
+  },
+  {
+    src: "/images/dtf-products-gallery.jpg",
+    alt: "T-shirts, polo et tote-bags imprimés en DTF haute définition",
+    badge: "DTF Textile",
+    caption: "T-shirts, polos & tote-bags haute tenue",
+  },
+  {
+    src: "/images/color-calibration-detail.jpg",
+    alt: "Spectrophotomètre, nuancier Pantone et épreuves CMJN",
+    badge: "Fidélité Couleur",
+    caption: "Calibration ICC & contrôle par nuancier",
+  },
+  {
+    src: "/images/presse-chaud-detail.jpg",
+    alt: "Presse à chaud pneumatique double contrôle digital",
+    badge: "Finition Atelier",
+    caption: "Pressage uniforme température stabilisée",
+  },
+  {
+    src: "/images/materiel-showroom.jpg",
+    alt: "Showroom équipements d'impression A.S IMPRIM",
+    badge: "Matériels & SAV",
+    caption: "Machines calibrées prêtes à produire",
   },
 ];
 
@@ -164,37 +225,41 @@ export const SEGMENTS: ClientSegment[] = [
     id: "entreprises",
     badge: "B2B · Corporate",
     title: "Entreprises & Marques",
-    summary: "Valorisez votre image sur chaque point de contact avec une cohérence de marque stricte.",
-    painPoint: "Couleurs incohérentes entre vos enseignes, brochures et vêtements d'équipe.",
-    ourAnswer: "Un référentiel colorimétrique unifié et des finitions durables adaptées à votre image.",
-    deliverables: ["Signalétique & vitrines", "Tenues corporate DTF", "Goodies & coffrets UV-DTF"],
+    summary: "Cohérence stricte de votre charte sur enseignes, tenues et goodies.",
+    ourAnswer: "Référentiel couleur unifié, qualité corporate et délais maîtrisés.",
+    image: "/images/uv-dtf-showcase.jpg",
+    imageAlt: "Coffrets, gourdes et textiles corporate personnalisés",
+    deliverables: ["Signalétique", "Tenues DTF", "Goodies UV-DTF", "PLV salons"],
   },
   {
     id: "ong",
     badge: "Institutionnel",
-    title: "ONG & Projets de Développement",
-    summary: "Des supports de terrain lisibles, robustes et livrés dans les délais de vos campagnes.",
-    painPoint: "Besoins multi-supports urgents avec respect rigoureux des chartes bailleurs.",
-    ourAnswer: "Accompagnement réactif de la mise en page au colisage multi-sites, au meilleur ratio coût/impact.",
-    deliverables: ["Gilets & tee-shirts de sensibilisation", "Bâches & banderoles terrain", "Rapports & kits de formation"],
+    title: "ONG & Institutions",
+    summary: "Supports de terrain robustes conformes aux chartes bailleurs.",
+    ourAnswer: "Mise en page rapide, contrôle BAT rigoureux et colisage fiable.",
+    image: "/images/grand-format-detail.jpg",
+    imageAlt: "Production grand format pour campagnes institutionnelles",
+    deliverables: ["Gilets & T-shirts", "Banderoles", "Rapports", "Kits terrain"],
   },
   {
     id: "sous-traitants",
     badge: "Partenaires Atelier",
     title: "Sous-traitants & Revendeurs",
-    summary: "Externalisez vos impressions DTF, UV-DTF ou grand format en toute confidentialité.",
-    painPoint: "Pics de charge, pannes machine ou coûts d'encre réduisant vos marges.",
-    ourAnswer: "Tarifs dégressifs au mètre linéaire, marque blanche garantie et qualité constante reproductible.",
-    deliverables: ["Rouleaux DTF & UV-DTF prêts à poser", "Tirages marque blanche", "Délais J+1 / J+2 prioritaires"],
+    summary: "Production en marque blanche et confidentialité garantie.",
+    ourAnswer: "Tarifs dégressifs au mètre linéaire et délais prioritaires J+1 / J+2.",
+    image: "/images/hero-machines.jpg",
+    imageAlt: "Ligne de production roll-to-roll pour sous-traitance atelier",
+    deliverables: ["Rouleaux DTF", "Rouleaux UV-DTF", "Marque blanche", "Flux rapide"],
   },
   {
     id: "particuliers",
     badge: "Sur Mesure",
     title: "Particuliers & Créateurs",
-    summary: "Pas besoin d'être graphiste : nous transformons votre idée en réalisation concrète.",
-    painPoint: "Fichiers inadaptés ou peur d'un résultat flou et aux couleurs ternes.",
-    ourAnswer: "Conseil humain, ajustement graphique avant tirage et validation visuelle avant lancement.",
-    deliverables: ["Cadeaux & objets UV-DTF", "Textiles personnalisés", "Événements privés & mariages"],
+    summary: "Pas besoin d'être graphiste : nous concrétisons vos idées.",
+    ourAnswer: "Ajustement visuel inclus et validation avant chaque impression.",
+    image: "/images/dtf-textile-detail.jpg",
+    imageAlt: "Textiles personnalisés haute définition pour créateurs et particuliers",
+    deliverables: ["Cadeaux UV-DTF", "Textiles uniques", "Événements", "Lancement marque"],
   },
 ];
 
@@ -202,128 +267,136 @@ export const EQUIPMENT: EquipmentItem[] = [
   {
     id: "dtf-pro-60",
     category: "Imprimante",
-    name: "Système DTF Pro 60 cm (Double Tête XP600 / i3200)",
-    tagline: "Ligne complète impression + poudrage + séchage automatique pour production textile soutenue.",
+    name: "Système DTF Pro 60 cm (Double Tête)",
+    tagline: "Ligne complète impression + poudrage + séchage tunnel automatique.",
+    image: "/images/hero-machines.jpg",
+    imageAlt: "Imprimante roll-to-roll professionnelle CMJN avec réservoirs d'encre",
     specs: [
-      "Laize utile : 60 cm · Configuration CMJN + 2x Blanc",
-      "Circulation d'encre blanche anti-sédimentation",
-      "Secoueur de poudre TPU et four tunnel intégrés",
+      "Laize 60 cm · CMJN + 2× Blanc",
+      "Circulation encre blanche anti-bouchage",
+      "Secoueur poudre TPU & four intégrés",
     ],
-    included: "Installation sur site, profilage ICC initial, formation opérateur & démarrage encres inclus.",
-    targetUser: "Ateliers de marquage textile & marques en croissance",
+    included: "Installation, profilage ICC maison & formation opérateur inclus.",
+    targetUser: "Ateliers textile & marques",
   },
   {
     id: "uv-dtf-a3",
     category: "Imprimante",
-    name: "Imprimante UV-DTF Roll-to-Roll A3+ / 60 cm",
-    tagline: "Transferts UV haute brillance avec laminateur intégré pour marquage multi-supports.",
+    name: "Imprimante UV-DTF Roll-to-Roll",
+    tagline: "Transferts UV 3D avec lamination film A/B en ligne.",
+    image: "/images/materiel-showroom.jpg",
+    imageAlt: "Showroom imprimante UV-DTF et ligne de finition",
     specs: [
-      "Triple couche simultanée : Blanc + Couleur + Vernis",
-      "Lamination film A/B en ligne sans bulles",
-      "Système de refroidissement LED-UV longue durée",
+      "Blanc + Couleur + Vernis en un passage",
+      "Laminateur intégré sans bulles",
+      "Refroidissement LED-UV haute durée",
     ],
-    included: "Calibrage couleur A.S IMPRIM, guide d'entretien préventif & support technique prioritaire.",
-    targetUser: "Agences de goodies, imprimeurs & personnalisation objets",
+    included: "Calibrage couleur A.S IMPRIM & support technique prioritaire.",
+    targetUser: "Agences goodies & imprimeurs",
   },
   {
     id: "presse-pneumatique",
     category: "Finition",
-    name: "Presse à Chaud Double Plateau Semi-Auto / Pneumatique",
-    tagline: "Pression homogène et température stabilisée au degré près pour vos transferts DTF.",
+    name: "Presse à Chaud Pneumatique Double Plateau",
+    tagline: "Pression homogène et régulation PID au degré près.",
+    image: "/images/presse-chaud-detail.jpg",
+    imageAlt: "Presse à chaud pneumatique industrielle avec contrôleur digital",
     specs: [
-      "Plateaux 40×50 cm interchangeables à glissière",
-      "Contrôle digital temps / température PID",
-      "Ouverture automatique réduisant la fatigue opérateur",
+      "Plateaux 40×50 cm à glissière",
+      "Contrôle digital temps / température",
+      "Ouverture auto haute cadence",
     ],
-    included: "Paramétrage des courbes par type de tissu & formation prise en main.",
-    targetUser: "Ateliers DTF, boutiques de personnalisation",
+    included: "Courbes température par tissu & prise en main.",
+    targetUser: "Ateliers DTF & boutiques",
   },
   {
     id: "consommables-certifies",
     category: "Consommable",
-    name: "Consommables Calibrés : Encres, Films PET & Poudres TPU",
-    tagline: "Lots testés quotidiennement dans notre propre atelier pour garantir zéro buse bouchée.",
+    name: "Encres, Films PET & Poudres Calibrés",
+    tagline: "Consommables testés au quotidien sur nos propres machines.",
+    image: "/images/color-calibration-detail.jpg",
+    imageAlt: "Contrôle colorimétrique des encres et épreuves sur papier et film",
     specs: [
-      "Encres DTF & UV haute densité chromatique",
-      "Films PET pelage à chaud ou à froid haute stabilité",
-      "Poudres TPU fines anti-remontée de colle",
+      "Encres DTF & UV haute densité",
+      "Films PET pelage chaud/froid stables",
+      "Poudres TPU fines anti-auréoles",
     ],
-    included: "Profils ICC fournis gratuitement avec nos encres pour préserver votre fidélité couleur.",
-    targetUser: "Tous utilisateurs d'équipements DTF / UV-DTF",
+    included: "Profils ICC fournis gratuitement avec nos encres.",
+    targetUser: "Tous ateliers DTF / UV-DTF",
   },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "campagne-ong-sante",
-    title: "Kit de visibilité terrain multi-régions",
+    title: "Kit terrain multi-régions (450 T-shirts & 120 gilets)",
     category: "DTF Textile",
     clientType: "ONG",
-    challenge:
-      "Produire 450 tee-shirts et 120 gilets avec logo institutionnel sans dérive.",
-    solution:
-      "Normalisation vectorielle du logo, profilage CMJN dédié sur textile sombre et pose DTF haute opacité.",
-    colorSpec: "Delta-E < 2,0 · Blanc haute opacité",
+    image: "/images/dtf-products-gallery.jpg",
+    imageAlt: "T-shirts, polos et tote-bags DTF pour campagnes ONG",
+    challenge: "Livrer sous 5 jours sans dérive du bleu institutionnel.",
+    solution: "Vectorisation + profil ICC dédié + pose DTF haute opacité.",
+    colorSpec: "Delta-E < 2,0 · Blanc opaque",
     accent: "cyan",
   },
   {
     id: "coffrets-gourdes-corporate",
-    title: "Série de coffrets cadeaux & gourdes isothermes",
+    title: "Coffrets cadeaux & gourdes isothermes UV-DTF",
     category: "UV-DTF",
     clientType: "Entreprise",
-    challenge:
-      "Marquer des surfaces métalliques courbes et des coffrets carton texturés avec un rendu relief brillant.",
-    solution:
-      "Impression UV-DTF triple couche avec vernis sélectif sélectif sur les lettres et contrôle d'adhérence.",
-    colorSpec: "Vernis 3D sélectif · Résistance rayures",
+    image: "/images/uv-dtf-detail.jpg",
+    imageAlt: "Gourde mate et flacon verre personnalisés en UV-DTF 3D",
+    challenge: "Marquer métal courbe et verre avec rendu relief brillant.",
+    solution: "UV-DTF triple couche avec vernis sélectif 3D.",
+    colorSpec: "Vernis 3D · Anti-rayures",
     accent: "magenta",
   },
   {
     id: "habillage-vitrine-showroom",
-    title: "Habillage vitrine & totem grand format",
+    title: "Signalétique & bâche grand format haute tenue",
     category: "Grand Format",
     clientType: "Entreprise",
-    challenge:
-      "Transformer une façade vitrée exposée plein soleil tout en conservant la luminosité intérieure.",
-    solution:
-      "Vinyle microperforé et lettrage découpe masse haute durabilité.",
-    colorSpec: "1440 dpi · Lamination UV anti-décoloration",
+    image: "/images/grand-format-detail.jpg",
+    imageAlt: "Tirage grand format sur traceur industriel CMJN",
+    challenge: "Exposition plein soleil sans perte d'éclat ni décoloration.",
+    solution: "Tirage 1440 dpi + lamination anti-UV mate.",
+    colorSpec: "1440 dpi · Lamination UV",
     accent: "yellow",
   },
   {
     id: "sous-traitance-createur",
-    title: "Production DTF au mètre pour atelier partenaire",
+    title: "Production 80 m linéaires DTF en marque blanche",
     category: "DTF Textile",
     clientType: "Sous-traitant",
-    challenge:
-      "Absorber un pic de commande de 80 mètres linéaires de transferts prêts à presser.",
-    solution:
-      "Amalgame optimisé des visuels, contrôle automatique des aplats blancs et livraison en rouleaux.",
-    colorSpec: "Amalgame optimisé · Zéro perte matière",
+    image: "/images/hero-machines.jpg",
+    imageAlt: "Production continue en rouleau sur imprimante grand format",
+    challenge: "Absorber un pic de commandes partenaire en 24h.",
+    solution: "Amalgame optimisé sur laize 60 cm & livraison rouleau.",
+    colorSpec: "Amalgame optimisé · J+1",
     accent: "ink",
   },
   {
     id: "identite-marque-cosmetique",
-    title: "Identité visuelle & étiquettes UV-DTF cosmétique",
+    title: "Identité visuelle, maquettes & étiquettes UV-DTF",
     category: "Conception Graphique",
     clientType: "Particulier",
-    challenge:
-      "Accompagner une jeune marque de soins naturels n'ayant qu'une esquisse papier vers un packaging premium.",
-    solution:
-      "Création du logo, charte colorimétrique, maquettes de flacons et impression de stickers UV-DTF résistants à l'eau.",
-    colorSpec: "BAT validé sur flacon réel avant série",
+    image: "/images/studio-prepresse.jpg",
+    imageAlt: "Maquettes packaging et épreuves calibrées au studio graphique",
+    challenge: "Passer d'une esquisse papier à un packaging cosmétique prêt.",
+    solution: "Création logo, dieline boîte & test réel sur flacon.",
+    colorSpec: "BAT validé sur support réel",
     accent: "magenta",
   },
   {
     id: "stand-forum-economique",
-    title: "Stand modulaire : 6 roll-ups & fond de scène 4m",
+    title: "Stand complet : roll-ups & fond de scène calibrés",
     category: "Grand Format",
     clientType: "ONG",
-    challenge:
-      "Garantir une parfaite continuité de teinte entre la bâche de fond de scène et les kakémonos latéraux.",
-    solution:
-      "Impression synchronisée sur profil ICC unifié, bâche M1 anti-reflet pour la captation photo et vidéo.",
-    colorSpec: "Profil ICC unifié · Bâche mate anti-reflet",
+    image: "/images/materiel-showroom.jpg",
+    imageAlt: "Roll-ups et panneaux d'exposition grand format",
+    challenge: "Teintes identiques entre fond de scène et kakémonos.",
+    solution: "Profil ICC unifié + bâche mate anti-reflet.",
+    colorSpec: "ICC unifié · Bâche anti-reflet",
     accent: "cyan",
   },
 ];
@@ -332,25 +405,21 @@ export const METHODOLOGY_STEPS = [
   {
     step: "01",
     title: "Écoute & Diagnostic",
-    detail:
-      "Nous analysons l'usage réel de votre support (extérieur, lavage, contact, éclairage) pour recommander la bonne matière et le bon procédé.",
+    detail: "Choix de la matière et du procédé selon votre usage réel.",
   },
   {
     step: "02",
-    title: "Prépresse & Fidélité Couleur",
-    detail:
-      "Contrôle technique gratuit de vos visuels : résolution, fonds perdus, conversion CMJN et correspondance avec votre charte.",
+    title: "Prépresse & Calibration",
+    detail: "Vérification fichiers, conversion CMJN et profils ICC.",
   },
   {
     step: "03",
-    title: "Validation (BAT) avant Tirage",
-    detail:
-      "Pour chaque projet critique, nous validons un Bon à Tirer numérique ou un test réel sur matière afin d'éliminer toute mauvaise surprise.",
+    title: "Validation BAT",
+    detail: "Épreuve numérique ou test sur support avant lancement.",
   },
   {
     step: "04",
-    title: "Production & Suivi Durable",
-    detail:
-      "Contrôle qualité en sortie d'impression, finitions soignées et conseils d'application ou d'entretien pour une tenue irréprochable.",
+    title: "Production & Suivi",
+    detail: "Contrôle qualité sortie machine, finitions et livraison.",
   },
 ];

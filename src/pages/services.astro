@@ -9,15 +9,15 @@ import { SERVICES, SEGMENTS } from "../data/asImprim";
   title="Services d'impression & conception | A.S IMPRIM"
   description="Impression grand format, transfert UV-DTF 3D, DTF textile haute définition et conception graphique prépresse avec accompagnement personnalisé."
 >
-  <section class="border-b border-neutral-200 bg-white py-16">
+  <section class="border-b border-neutral-200 bg-white py-12">
     <div class="mx-auto max-w-7xl px-6">
       <SectionHeading
-        eyebrow="Catalogue de savoir-faire"
-        title="Des procédés maîtrisés pour chaque support"
-        description="Nous vous orientons vers la technique la plus durable et la plus rentable selon votre matière, votre quantité et l'usage final."
+        eyebrow="Nos savoir-faire"
+        title="Chaque procédé illustré"
+        description="Choisissez votre technique selon la matière, la quantité et l'usage final."
       />
 
-      <div class="mt-8 flex flex-wrap gap-2.5">
+      <div class="mt-6 flex flex-wrap gap-2.5">
         {
           SERVICES.map((s) => (
             <a
@@ -38,64 +38,65 @@ import { SERVICES, SEGMENTS } from "../data/asImprim";
     </div>
   </section>
 
-  <!-- Detailed services -->
-  <section class="mx-auto max-w-7xl space-y-12 px-6 py-16">
+  <!-- Photo-driven detailed services -->
+  <section class="mx-auto max-w-7xl space-y-10 px-6 py-14">
     {
       SERVICES.map((service, idx) => (
         <article
           id={service.slug}
           class="scroll-mt-24 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-xs"
         >
-          <div class="grid gap-8 p-8 md:p-10 lg:grid-cols-12">
-            <div class="lg:col-span-7">
-              <span class="font-mono text-xs font-semibold text-[#009fe3] uppercase">{service.tag}</span>
-              <h2 class="mt-2 text-2xl font-bold text-neutral-950 md:text-3xl">{service.title}</h2>
-              <p class="mt-3 text-base font-medium text-neutral-800">{service.subtitle}</p>
-              <p class="mt-3 text-sm leading-relaxed text-neutral-600">{service.description}</p>
-
-              <h3 class="mt-6 text-xs font-bold tracking-wider text-neutral-500 uppercase">
-                Points forts techniques
-              </h3>
-              <ul class="mt-3 space-y-2 text-sm text-neutral-700">
-                {service.highlights.map((h) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#009fe3]" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
+          <div class="grid items-stretch lg:grid-cols-12">
+            <div class:list={["overflow-hidden bg-neutral-100 lg:col-span-6", idx % 2 === 1 && "lg:order-2"]}>
+              <img
+                src={service.image}
+                alt={service.imageAlt}
+                class="h-full min-h-[280px] w-full object-cover"
+                loading="lazy"
+              />
             </div>
 
-            <div class="flex flex-col justify-between rounded-2xl bg-neutral-50 p-6 lg:col-span-5">
+            <div class="flex flex-col justify-between p-8 md:p-10 lg:col-span-6">
               <div>
-                <h3 class="text-xs font-bold tracking-wider text-neutral-500 uppercase">
-                  Applications fréquentes
-                </h3>
-                <ul class="mt-3 space-y-2 text-sm text-neutral-800">
-                  {service.applications.map((app) => (
-                    <li class="flex items-center justify-between border-b border-neutral-200/70 pb-2 last:border-b-0">
-                      <span>{app}</span>
-                      <span class="font-mono text-xs text-neutral-400">0{idx + 1}</span>
+                <span class="font-mono text-xs font-semibold text-[#009fe3] uppercase">{service.tag}</span>
+                <h2 class="mt-2 text-2xl font-bold text-neutral-950 md:text-3xl">{service.title}</h2>
+                <p class="mt-2 text-sm font-medium text-neutral-700">{service.subtitle}</p>
+
+                <ul class="mt-5 space-y-2 text-sm text-neutral-700">
+                  {service.highlights.map((h) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#009fe3]" />
+                      <span>{h}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div class="mt-6 grid grid-cols-3 gap-2">
-                  {service.specs.map((spec) => (
-                    <div class="rounded-xl border border-neutral-200 bg-white p-3">
-                      <p class="font-mono text-[10px] text-neutral-500 uppercase">{spec.label}</p>
-                      <p class="mt-1 text-xs font-bold text-neutral-950">{spec.value}</p>
-                    </div>
+                <div class="mt-5 flex flex-wrap gap-1.5">
+                  {service.applications.map((app) => (
+                    <span class="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-800">
+                      {app}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              <a
-                href={`/contact?service=${service.slug}#devis`}
-                class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#009fe3]"
-              >
-                Chiffrer un projet {service.title}
-              </a>
+              <div class="mt-6 border-t border-neutral-100 pt-5">
+                <div class="grid grid-cols-3 gap-2">
+                  {service.specs.map((spec) => (
+                    <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-2.5">
+                      <p class="font-mono text-[10px] text-neutral-500 uppercase">{spec.label}</p>
+                      <p class="mt-0.5 text-xs font-bold text-neutral-950">{spec.value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href={`/contact?service=${service.slug}#devis`}
+                  class="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#009fe3]"
+                >
+                  Chiffrer un projet {service.title}
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -103,31 +104,38 @@ import { SERVICES, SEGMENTS } from "../data/asImprim";
     }
   </section>
 
-  <!-- Clienteles / Subcontractors section -->
-  <section id="clienteles" class="scroll-mt-24 border-t border-neutral-200 bg-white py-20">
+  <!-- Clienteles -->
+  <section id="clienteles" class="scroll-mt-24 border-t border-neutral-200 bg-white py-16">
     <div class="mx-auto max-w-7xl px-6">
       <SectionHeading
         eyebrow="Accompagnement segmenté"
-        title="Des conditions adaptées à votre activité"
-        description="Que vous commandiez une pièce unique ou 100 mètres de transferts en marque blanche, notre flux s'adapte à votre besoin."
+        title="Une approche dédiée à chaque clientèle"
       />
 
-      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           SEGMENTS.map((seg) => (
-            <div class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/70 p-6">
-              <div>
-                <span class="font-mono text-xs font-semibold text-[#009fe3]">{seg.badge}</span>
-                <h3 class="mt-2 text-lg font-bold text-neutral-950">{seg.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-neutral-600">{seg.ourAnswer}</p>
+            <article class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/70">
+              <img
+                src={seg.image}
+                alt={seg.imageAlt}
+                class="aspect-[16/10] w-full object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <span class="font-mono text-xs font-semibold text-[#009fe3]">{seg.badge}</span>
+                  <h3 class="mt-1.5 text-lg font-bold text-neutral-950">{seg.title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">{seg.ourAnswer}</p>
+                </div>
+                <a
+                  href={`/contact?client=${seg.id}#devis`}
+                  class="mt-5 text-xs font-semibold text-neutral-950 underline decoration-[#009fe3] underline-offset-4 hover:text-[#009fe3]"
+                >
+                  Tarifs {seg.title} →
+                </a>
               </div>
-              <a
-                href={`/contact?client=${seg.id}#devis`}
-                class="mt-6 text-xs font-semibold text-neutral-950 underline decoration-[#009fe3] underline-offset-4 hover:text-[#009fe3]"
-              >
-                Demander nos tarifs {seg.title} →
-              </a>
-            </div>
+            </article>
           ))
         }
       </div>

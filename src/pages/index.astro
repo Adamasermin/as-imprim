@@ -2,21 +2,21 @@
 import Layout from "../layouts/Layout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import CtaBanner from "../components/CtaBanner.astro";
-import { SERVICES, SEGMENTS, METHODOLOGY_STEPS } from "../data/asImprim";
+import { SERVICES, SEGMENTS, METHODOLOGY_STEPS, VISUAL_GALLERY } from "../data/asImprim";
 
 const accentMap = {
-  cyan: "border-t-[#009fe3] text-[#009fe3]",
-  magenta: "border-t-[#e6007e] text-[#e6007e]",
-  yellow: "border-t-[#e5b800] text-amber-600",
-  ink: "border-t-neutral-950 text-neutral-950",
+  cyan: "border-t-[#009fe3]",
+  magenta: "border-t-[#e6007e]",
+  yellow: "border-t-[#e5b800]",
+  ink: "border-t-neutral-950",
 };
 ---
 
 <Layout>
-  <!-- Hero Section -->
+  <!-- Hero Section: Visual-First -->
   <section class="print-grid-bg relative overflow-hidden border-b border-neutral-200/80 bg-white">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:py-24">
-      <div class="lg:col-span-6">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 lg:grid-cols-12 lg:py-16">
+      <div class="lg:col-span-5">
         <div class="inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5">
           <span class="flex items-center gap-1" aria-hidden="true">
             <span class="h-2 w-2 rounded-full bg-[#009fe3]"></span>
@@ -25,28 +25,27 @@ const accentMap = {
             <span class="h-2 w-2 rounded-full bg-neutral-950"></span>
           </span>
           <span class="font-mono text-xs font-medium text-neutral-700">
-            Grand Format · UV-DTF · DTF · Conception · Matériels
+            Bamako · Impression &amp; Matériels
           </span>
         </div>
 
-        <h1 class="mt-6 text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+        <h1 class="mt-5 text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl lg:leading-[1.06]">
           Vos idées imprimées avec une
           <span class="text-[#009fe3]">fidélité couleur</span>
-          sans compromis.
+          exacte.
         </h1>
 
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-neutral-600">
-          Chez <strong class="font-semibold text-neutral-950">A.S IMPRIM</strong>, nous ne nous contentons pas
-          d'exécuter des commandes. Nous écoutons votre besoin, calibrons vos visuels et vous accompagnons
-          jusqu'au rendu exact — que vous soyez particulier, entreprise, ONG ou atelier sous-traitant.
+        <p class="mt-4 text-base leading-relaxed text-neutral-600">
+          Grand format, UV-DTF, DTF textile, conception graphique et vente d'équipements calibrés
+          avec accompagnement sur mesure.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-4">
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
           <a
             href="/contact#devis"
             class="inline-flex items-center gap-2 rounded-xl bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#009fe3]"
           >
-            <span>Parlons de votre projet</span>
+            <span>Demander un devis</span>
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path
                 fill-rule="evenodd"
@@ -56,30 +55,40 @@ const accentMap = {
             </svg>
           </a>
           <a
-            href="/services"
-            class="inline-flex items-center rounded-xl border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-950"
+            href="/realisations"
+            class="inline-flex items-center rounded-xl border border-neutral-300 bg-white px-5 py-3.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-950"
           >
-            Voir nos expertises
+            Voir nos réalisations
           </a>
         </div>
 
-        <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-neutral-200 pt-8">
-          <div>
-            <dt class="font-mono text-[11px] text-neutral-500 uppercase">Colorimétrie</dt>
-            <dd class="mt-1 text-base font-bold text-neutral-950">Profils ICC &amp; BAT</dd>
-          </div>
-          <div>
-            <dt class="font-mono text-[11px] text-neutral-500 uppercase">Supports</dt>
-            <dd class="mt-1 text-base font-bold text-neutral-950">Textile, Rigide, PVC</dd>
-          </div>
-          <div>
-            <dt class="font-mono text-[11px] text-neutral-500 uppercase">Équipements</dt>
-            <dd class="mt-1 text-base font-bold text-neutral-950">Vente &amp; Formation</dd>
-          </div>
-        </dl>
+        <!-- Mini 3-thumbnail preview strip -->
+        <div class="mt-8 grid grid-cols-3 gap-3">
+          <a href="/services#uv-dtf" class="group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50">
+            <img
+              src="/images/uv-dtf-detail.jpg"
+              alt="Transfert UV-DTF 3D sur objets"
+              class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+          </a>
+          <a href="/services#dtf" class="group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50">
+            <img
+              src="/images/dtf-products-gallery.jpg"
+              alt="Impression DTF sur textiles et tote-bags"
+              class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+          </a>
+          <a href="/services#conception-graphique" class="group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50">
+            <img
+              src="/images/color-calibration-detail.jpg"
+              alt="Contrôle couleur Pantone et CMJN"
+              class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+          </a>
+        </div>
       </div>
 
-      <div class="relative lg:col-span-6">
+      <div class="relative lg:col-span-7">
         <div class="relative overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100 shadow-xl">
           <img
             src="/images/hero-machines.jpg"
@@ -87,19 +96,14 @@ const accentMap = {
             class="aspect-[4/3] w-full object-cover"
             loading="eager"
           />
-          <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-neutral-950/90 p-4 text-white backdrop-blur-md">
+          <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-neutral-950/90 px-5 py-3.5 text-white backdrop-blur-md">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p class="font-mono text-[11px] tracking-wider text-cyan-400 uppercase">
-                  Contrôle qualité prépresse
-                </p>
-                <p class="mt-0.5 text-sm font-semibold">
-                  Vérification des fichiers &amp; calibration CMJN avant chaque tirage
-                </p>
-              </div>
-              <div class="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 font-mono text-xs">
+              <p class="text-sm font-semibold">
+                Parc machines calibré CMJN · Précision industrielle &amp; finitions soignées
+              </p>
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1 font-mono text-xs">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                <span>ΔE Maîtrisé</span>
+                <span>Profils ICC</span>
               </div>
             </div>
           </div>
@@ -108,119 +112,174 @@ const accentMap = {
     </div>
   </section>
 
-  <!-- 5 Core Pillars -->
-  <section class="mx-auto max-w-7xl px-6 py-20">
-    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+  <!-- Visual Mosaic Gallery: Show don't tell -->
+  <section class="mx-auto max-w-7xl px-6 py-16">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
       <SectionHeading
-        eyebrow="Nos 5 pôles d'expertise"
-        title="De la création graphique à l'équipement d'atelier"
-        description="Une chaîne complète maîtrisée en interne pour garantir des délais fiables, des teintes fidèles et un interlocuteur unique."
+        eyebrow="Nos résultats en images"
+        title="La qualité se voit au premier regard"
       />
       <a
-        href="/services"
+        href="/realisations"
         class="inline-flex items-center gap-2 text-sm font-semibold text-[#009fe3] hover:text-neutral-950"
       >
-        Détails techniques complets →
+        Toute la galerie →
       </a>
     </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
-        SERVICES.map((service) => (
-          <article
-            class:list={[
-              "flex flex-col justify-between rounded-2xl border border-neutral-200 border-t-4 bg-white p-7 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md",
-              accentMap[service.accent],
-            ]}
-          >
-            <div>
-              <span class="font-mono text-xs font-semibold uppercase">{service.tag}</span>
-              <h3 class="mt-3 text-xl font-bold text-neutral-950">{service.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-neutral-600">{service.subtitle}</p>
-
-              <ul class="mt-5 space-y-2 border-t border-neutral-100 pt-4 text-sm text-neutral-700">
-                {service.applications.slice(0, 3).map((app) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400" />
-                    <span>{app}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="mt-6 flex items-center justify-between border-t border-neutral-100 pt-4">
-              <span class="font-mono text-xs text-neutral-500">
-                {service.specs[0].label} : <strong class="text-neutral-900">{service.specs[0].value}</strong>
-              </span>
-              <a
-                href={`/services#${service.slug}`}
-                class="text-sm font-semibold text-neutral-950 hover:text-[#009fe3]"
-              >
-                Découvrir →
-              </a>
-            </div>
-          </article>
-        ))
-      }
-
-      <!-- 5th Pillar: Vente de matériels -->
-      <article class="flex flex-col justify-between rounded-2xl border border-neutral-900 bg-neutral-950 p-7 text-white shadow-sm md:col-span-2 lg:col-span-2">
-        <div class="grid items-center gap-6 md:grid-cols-12">
-          <div class="md:col-span-7">
-            <span class="font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
-              05 · Équipements &amp; Consommables
-            </span>
-            <h3 class="mt-3 text-2xl font-bold">Vente de Matériels d'Impression &amp; SAV</h3>
-            <p class="mt-3 text-sm leading-relaxed text-neutral-300">
-              Vous souhaitez internaliser votre production ? A.S IMPRIM fournit des imprimantes DTF,
-              UV-DTF, presses à chaud et consommables testés quotidiennement dans notre propre atelier —
-              avec installation, profils ICC et formation opérateur inclus.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a
-                href="/materiels"
-                class="inline-flex items-center rounded-xl bg-[#009fe3] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-500"
-              >
-                Voir le catalogue matériels
-              </a>
-              <a
-                href="/contact?type=materiel#devis"
-                class="inline-flex items-center rounded-xl border border-neutral-700 px-5 py-2.5 text-sm font-semibold text-neutral-200 transition hover:border-white"
-              >
-                Demander une démo
-              </a>
-            </div>
-          </div>
-          <div class="md:col-span-5">
+        VISUAL_GALLERY.map((photo) => (
+          <figure class="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-xs">
             <img
-              src="/images/materiel-showroom.jpg"
-              alt="Showroom matériels d'impression DTF, UV-DTF et presses à chaud A.S IMPRIM"
-              class="aspect-[4/3] w-full rounded-xl object-cover"
+              src={photo.src}
+              alt={photo.alt}
+              class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
               loading="lazy"
             />
-          </div>
-        </div>
-      </article>
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/50 to-transparent p-5 pt-12 text-white">
+              <span class="inline-block rounded-md bg-[#009fe3] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase">
+                {photo.badge}
+              </span>
+              <p class="mt-1.5 text-sm font-semibold">{photo.caption}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
     </div>
   </section>
 
-  <!-- Proof of craft: Color fidelity & UV-DTF/DTF visual showcase -->
-  <section class="border-y border-neutral-200 bg-white py-20">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
+  <!-- 5 Core Pillars: Photo-driven cards -->
+  <section class="border-y border-neutral-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <SectionHeading
+          eyebrow="Nos 5 pôles d'expertise"
+          title="De la création aux machines d'impression"
+        />
+        <a
+          href="/services"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-[#009fe3] hover:text-neutral-950"
+        >
+          Fiches techniques →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          SERVICES.map((service) => (
+            <article
+              class:list={[
+                "group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 border-t-4 bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md",
+                accentMap[service.accent],
+              ]}
+            >
+              <div class="overflow-hidden bg-neutral-100">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold text-[#009fe3] uppercase">
+                    {service.tag}
+                  </span>
+                  <h3 class="mt-1.5 text-xl font-bold text-neutral-950">{service.title}</h3>
+                  <p class="mt-1.5 text-sm text-neutral-600">{service.subtitle}</p>
+                </div>
+
+                <div class="mt-5 flex items-center justify-between border-t border-neutral-100 pt-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    {service.specs.slice(0, 2).map((sp) => (
+                      <span class="rounded-md bg-neutral-100 px-2 py-1 font-mono text-[11px] font-medium text-neutral-800">
+                        {sp.value}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={`/services#${service.slug}`}
+                    class="text-sm font-semibold text-neutral-950 hover:text-[#009fe3]"
+                  >
+                    Voir →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+
+        <!-- 5th Pillar: Vente de matériels -->
+        <article class="overflow-hidden rounded-2xl border border-neutral-900 bg-neutral-950 text-white shadow-sm md:col-span-2">
+          <div class="grid h-full items-stretch md:grid-cols-12">
+            <div class="overflow-hidden md:col-span-6">
+              <img
+                src="/images/materiel-showroom.jpg"
+                alt="Showroom matériels d'impression DTF, UV-DTF et presses à chaud A.S IMPRIM"
+                class="h-full min-h-[240px] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-col justify-between p-7 md:col-span-6">
+              <div>
+                <span class="font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase">
+                  05 · Équipements &amp; Consommables
+                </span>
+                <h3 class="mt-2.5 text-2xl font-bold">Vente de Matériels &amp; Formation</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-neutral-300">
+                  Imprimantes DTF, UV-DTF, presses pneumatiques et encres testés dans notre atelier —
+                  livrés avec profils ICC et prise en main complète.
+                </p>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="/materiels"
+                  class="inline-flex items-center rounded-xl bg-[#009fe3] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-500"
+                >
+                  Catalogue matériels
+                </a>
+                <a
+                  href="/contact?type=materiel#devis"
+                  class="inline-flex items-center rounded-xl border border-neutral-700 px-5 py-2.5 text-sm font-semibold text-neutral-200 transition hover:border-white"
+                >
+                  Demander une démo
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Color Fidelity & 4-Step Workflow -->
+  <section class="mx-auto max-w-7xl px-6 py-16">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
       <div class="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-        <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50">
+        <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white sm:col-span-2">
           <img
-            src="/images/uv-dtf-showcase.jpg"
-            alt="Rendu UV-DTF 3D sur gourde et DTF textile haute définition"
-            class="aspect-square w-full object-cover"
+            src="/images/studio-prepresse.jpg"
+            alt="Studio graphique et calibration double écran A.S IMPRIM"
+            class="aspect-[16/9] w-full object-cover"
             loading="lazy"
           />
         </div>
-        <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 sm:mt-8">
+        <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
           <img
-            src="/images/studio-prepresse.jpg"
-            alt="Poste de conception graphique et calibration couleur A.S IMPRIM"
-            class="aspect-square w-full object-cover"
+            src="/images/uv-dtf-showcase.jpg"
+            alt="Rendu UV-DTF 3D et DTF textile"
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+          <img
+            src="/images/presse-chaud-detail.jpg"
+            alt="Presse à chaud pneumatique calibrée"
+            class="aspect-[4/3] w-full object-cover"
             loading="lazy"
           />
         </div>
@@ -228,22 +287,19 @@ const accentMap = {
 
       <div class="lg:col-span-6">
         <SectionHeading
-          eyebrow="Notre signature technique"
-          title="Pourquoi la fidélité des couleurs change tout"
-          description="Une nuance approximative sur un logo d'entreprise ou d'ONG affaiblit votre crédibilité. Chez A.S IMPRIM, le rendu final est piloté scientifiquement avant même d'appuyer sur Imprimer."
+          eyebrow="Fidélité des couleurs"
+          title="Maîtrisé de l'écran jusqu'à la matière"
         />
 
-        <div class="mt-8 space-y-5">
+        <div class="mt-6 grid gap-3.5 sm:grid-cols-2">
           {
             METHODOLOGY_STEPS.map((item) => (
-              <div class="flex gap-4 rounded-xl border border-neutral-100 bg-neutral-50/70 p-4">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-950 font-mono text-xs font-bold text-white">
+              <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-950 font-mono text-xs font-bold text-white">
                   {item.step}
                 </span>
-                <div>
-                  <h3 class="text-base font-bold text-neutral-950">{item.title}</h3>
-                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">{item.detail}</p>
-                </div>
+                <h3 class="mt-3 text-base font-bold text-neutral-950">{item.title}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-neutral-600">{item.detail}</p>
               </div>
             ))
           }
@@ -252,46 +308,48 @@ const accentMap = {
     </div>
   </section>
 
-  <!-- 4 Client Segments -->
-  <section class="mx-auto max-w-7xl px-6 py-20">
-    <SectionHeading
-      eyebrow="À chaque client son accompagnement"
-      title="Une organisation pensée pour 4 profils exigeants"
-      description="Nos processus commerciaux et techniques s'adaptent au niveau d'autonomie, aux volumes et aux contraintes de chaque client."
-      align="center"
-    />
+  <!-- 4 Client Segments with Visual Headers -->
+  <section class="border-t border-neutral-200 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-6">
+      <SectionHeading
+        eyebrow="Nos clientèles"
+        title="Des solutions dédiées à chaque profil"
+        align="center"
+      />
 
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
-      {
-        SEGMENTS.map((seg) => (
-          <div class="rounded-2xl border border-neutral-200 bg-white p-7 shadow-xs">
-            <span class="inline-block rounded-md bg-cyan-50 px-2.5 py-1 font-mono text-xs font-semibold text-[#009fe3]">
-              {seg.badge}
-            </span>
-            <h3 class="mt-3 text-xl font-bold text-neutral-950">{seg.title}</h3>
-            <p class="mt-2 text-sm text-neutral-600">{seg.summary}</p>
-
-            <div class="mt-5 grid gap-3 rounded-xl bg-neutral-50 p-4 text-xs sm:grid-cols-2">
-              <div>
-                <p class="font-semibold text-neutral-500 uppercase">Frein fréquent</p>
-                <p class="mt-1 leading-relaxed text-neutral-700">{seg.painPoint}</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SEGMENTS.map((seg) => (
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/60 shadow-xs">
+              <div class="overflow-hidden">
+                <img
+                  src={seg.image}
+                  alt={seg.imageAlt}
+                  class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
               </div>
-              <div>
-                <p class="font-semibold text-[#009fe3] uppercase">Réponse A.S IMPRIM</p>
-                <p class="mt-1 leading-relaxed text-neutral-900">{seg.ourAnswer}</p>
-              </div>
-            </div>
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold text-[#009fe3] uppercase">
+                    {seg.badge}
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-bold text-neutral-950">{seg.title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">{seg.summary}</p>
+                </div>
 
-            <div class="mt-5 flex flex-wrap gap-2">
-              {seg.deliverables.map((item) => (
-                <span class="rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-700">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))
-      }
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {seg.deliverables.map((item) => (
+                    <span class="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-neutral-700">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 

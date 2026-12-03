@@ -9,35 +9,35 @@ import { EQUIPMENT } from "../data/asImprim";
   title="Vente de Matériels & Consommables d'Impression | A.S IMPRIM"
   description="Imprimantes DTF, UV-DTF, presses à chaud pneumatiques et consommables calibrés avec installation, profils ICC et formation opérateur."
 >
-  <section class="border-b border-neutral-200 bg-white py-16">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
-      <div class="lg:col-span-6">
+  <section class="border-b border-neutral-200 bg-white py-14">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12">
+      <div class="lg:col-span-5">
         <SectionHeading
-          eyebrow="Pôle Équipement & Consommables"
-          title="Des machines fiables, installées et calibrées par des praticiens"
-          description="Nous utilisons chaque jour les machines et encres que nous vendons. Vous achetez non seulement un équipement, mais l'assurance d'une mise en route réussie et d'une colorimétrie prête à produire."
+          eyebrow="Pôle Équipement & SAV"
+          title="Des machines fiables, calibrées pour produire"
+          description="Nous utilisons chaque jour les machines et encres que nous vendons : installation, profils ICC et formation inclus."
         />
-        <div class="mt-8 flex flex-wrap gap-4">
+        <div class="mt-7 flex flex-wrap gap-3">
           <a
             href="/contact?type=materiel#devis"
             class="rounded-xl bg-neutral-950 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#009fe3]"
           >
-            Demander une fiche technique &amp; prix
+            Demander une proforma
           </a>
           <a
             href="#catalogue-materiels"
-            class="rounded-xl border border-neutral-300 px-6 py-3.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-950"
+            class="rounded-xl border border-neutral-300 px-5 py-3.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-950"
           >
-            Voir les solutions
+            Voir les équipements
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-7">
         <div class="overflow-hidden rounded-3xl border border-neutral-200 shadow-lg">
           <img
             src="/images/materiel-showroom.jpg"
-            alt="Équipements d'impression DTF, UV-DTF et presses à chaud"
+            alt="Showroom équipements d'impression DTF, UV-DTF et presses à chaud"
             class="aspect-[16/10] w-full object-cover"
           />
         </div>
@@ -45,76 +45,59 @@ import { EQUIPMENT } from "../data/asImprim";
     </div>
   </section>
 
-  <!-- Value diff -->
-  <section class="border-b border-neutral-200 bg-neutral-950 py-12 text-white">
-    <div class="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-3">
-      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6">
-        <p class="font-mono text-xs text-cyan-400 uppercase">01 · Mise en route</p>
-        <h3 class="mt-2 text-lg font-bold">Installation &amp; Profilage ICC</h3>
-        <p class="mt-2 text-sm text-neutral-400">
-          Nous configurons votre logiciel RIP et vos courbes d'encre pour garantir des couleurs justes dès le premier jour.
-        </p>
-      </div>
-      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6">
-        <p class="font-mono text-xs text-pink-400 uppercase">02 · Compétences</p>
-        <h3 class="mt-2 text-lg font-bold">Formation Opérateur Pratique</h3>
-        <p class="mt-2 text-sm text-neutral-400">
-          Préparation des fichiers, maintenance préventive des têtes et bonnes pratiques de pressage pour éviter les pannes.
-        </p>
-      </div>
-      <div class="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-6">
-        <p class="font-mono text-xs text-amber-300 uppercase">03 · Continuité</p>
-        <h3 class="mt-2 text-lg font-bold">Stock Encres, Films &amp; SAV</h3>
-        <p class="mt-2 text-sm text-neutral-400">
-          Approvisionnement régulier en consommables compatibles et relais de production en sous-traitance si besoin.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Equipment Catalog -->
-  <section id="catalogue-materiels" class="mx-auto max-w-7xl px-6 py-20">
+  <!-- Equipment Catalog with crisp photos -->
+  <section id="catalogue-materiels" class="mx-auto max-w-7xl px-6 py-16">
     <SectionHeading
       eyebrow="Catalogue technique"
-      title="Équipements & consommables sélectionnés"
-      description="Contactez-nous pour vérifier la disponibilité, obtenir un devis proforma ou planifier une démonstration en atelier."
+      title="Équipements & consommables éprouvés en atelier"
     />
 
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
       {
         EQUIPMENT.map((item) => (
-          <article class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-7 shadow-xs">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs font-semibold text-neutral-700">
-                  {item.category}
-                </span>
-                <span class="text-xs text-neutral-500">{item.targetUser}</span>
-              </div>
-
-              <h3 class="mt-4 text-xl font-bold text-neutral-950">{item.name}</h3>
-              <p class="mt-2 text-sm text-neutral-600">{item.tagline}</p>
-
-              <ul class="mt-5 space-y-2 border-t border-neutral-100 pt-4 text-sm text-neutral-700">
-                {item.specs.map((sp) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#009fe3]" />
-                    <span>{sp}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div class="mt-5 rounded-xl bg-cyan-50/70 p-4 text-xs leading-relaxed text-neutral-800">
-                <strong class="text-[#009fe3]">Inclus A.S IMPRIM :</strong> {item.included}
-              </div>
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs transition hover:shadow-md">
+            <div class="overflow-hidden bg-neutral-100">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
             </div>
 
-            <a
-              href={`/contact?type=materiel&item=${encodeURIComponent(item.name)}#devis`}
-              class="mt-6 inline-flex items-center justify-center rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#009fe3]"
-            >
-              Demander un devis proforma
-            </a>
+            <div class="flex flex-1 flex-col justify-between p-7">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs font-semibold text-neutral-700">
+                    {item.category}
+                  </span>
+                  <span class="text-xs text-neutral-500">{item.targetUser}</span>
+                </div>
+
+                <h3 class="mt-3 text-xl font-bold text-neutral-950">{item.name}</h3>
+                <p class="mt-1.5 text-sm text-neutral-600">{item.tagline}</p>
+
+                <ul class="mt-4 space-y-1.5 border-t border-neutral-100 pt-4 text-sm text-neutral-700">
+                  {item.specs.map((sp) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#009fe3]" />
+                      <span>{sp}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-4 rounded-xl bg-cyan-50/70 p-3.5 text-xs text-neutral-800">
+                  <strong class="text-[#009fe3]">Inclus :</strong> {item.included}
+                </div>
+              </div>
+
+              <a
+                href={`/contact?type=materiel&item=${encodeURIComponent(item.name)}#devis`}
+                class="mt-5 inline-flex items-center justify-center rounded-xl bg-neutral-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#009fe3]"
+              >
+                Demander fiche &amp; tarif
+              </a>
+            </div>
           </article>
         ))
       }
@@ -122,8 +105,8 @@ import { EQUIPMENT } from "../data/asImprim";
   </section>
 
   <CtaBanner
-    title="Vous montez ou modernisez votre atelier d'impression ?"
-    subtitle="Évitez les achats inadaptés. Nous évaluons votre volume cible, votre local et votre budget pour recommander la configuration la plus rentable."
-    primaryLabel="Planifier un conseil équipement"
+    title="Vous montez votre atelier d'impression à Bamako ou en région ?"
+    subtitle="Nous vous accompagnons sur le choix machine, l'installation, les profils ICC et l'approvisionnement en consommables."
+    primaryLabel="Planifier une démonstration"
   />
 </Layout>

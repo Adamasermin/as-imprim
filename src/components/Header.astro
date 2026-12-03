@@ -21,20 +21,16 @@ const isActive = (href: string) =>
     class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5"
     aria-label="Navigation principale"
   >
-    <a href="/" class="group flex items-center gap-2.5 text-xl font-black tracking-tight">
-      <span
-        class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-950 text-white transition group-hover:border-cyan-500"
-        aria-hidden="true"
-      >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.75" />
-          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="#009fe3" stroke-width="1.75" stroke-linecap="round" />
-          <circle cx="12" cy="12" r="2" fill="#e6007e" />
-        </svg>
-      </span>
-      <span class="leading-none">
-        <span class="text-neutral-950">A.S</span>
-        <span class="text-[#009fe3]"> IMPRIM</span>
+    <a href="/" class="group flex items-center gap-3">
+      <img
+        src="/images/logo-as-imprim.jpg"
+        alt="Logo A.S IMPRIM"
+        class="h-12 w-12 shrink-0 object-contain mix-blend-multiply transition-transform group-hover:scale-105"
+      />
+      <span class="hidden leading-tight sm:block">
+        <span class="block text-base font-black tracking-tight text-neutral-950">
+          A.S <span class="text-[#009fe3]">IMPRIM</span>
+        </span>
         <span class="block font-mono text-[10px] font-medium tracking-widest text-neutral-500 uppercase">
           Print &amp; Color Studio
         </span>
