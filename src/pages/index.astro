@@ -12,7 +12,12 @@ const accentMap = {
 };
 ---
 
-<Layout>
+<Layout
+  title="A.S IMPRIM | Imprimerie Grand Format, DTF & UV-DTF à Bamako"
+  description="Imprimerie professionnelle à Bamako (Mali) : impression grand format, transfert UV-DTF 3D, DTF textile, conception graphique et vente de matériels calibrés CMJN."
+  image="/images/hero-machines.jpg"
+  imageAlt="Atelier A.S IMPRIM : imprimante grand format CMJN et parc machines à Bamako"
+>
   <!-- Hero Section: Visual-First -->
   <section class="print-grid-bg relative overflow-hidden border-b border-neutral-200/80 bg-white">
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 lg:grid-cols-12 lg:py-16">
@@ -36,8 +41,8 @@ const accentMap = {
         </h1>
 
         <p class="mt-4 text-base leading-relaxed text-neutral-600">
-          Grand format, UV-DTF, DTF textile, conception graphique et vente d'équipements calibrés
-          avec accompagnement sur mesure.
+          Votre imprimerie à Bamako : grand format, UV-DTF, DTF textile, conception graphique et
+          vente d'équipements calibrés avec accompagnement sur mesure.
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3.5">
@@ -93,8 +98,12 @@ const accentMap = {
           <img
             src="/images/hero-machines.jpg"
             alt="Atelier A.S IMPRIM : imprimante grand format CMJN et parc machines haute précision"
+            width="840"
+            height="630"
             class="aspect-[4/3] w-full object-cover"
             loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
           <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-neutral-950/90 px-5 py-3.5 text-white backdrop-blur-md">
             <div class="flex flex-wrap items-center justify-between gap-3">

@@ -5,6 +5,7 @@ interface Props {
   description?: string;
   align?: "left" | "center";
   theme?: "light" | "dark";
+  as?: "h1" | "h2";
 }
 
 const {
@@ -13,7 +14,10 @@ const {
   description,
   align = "left",
   theme = "light",
+  as = "h2",
 } = Astro.props;
+
+const HeadingTag = as;
 ---
 
 <div class:list={[align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"]}>
@@ -26,14 +30,15 @@ const {
     <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
     {eyebrow}
   </p>
-  <h2
+  <HeadingTag
     class:list={[
-      "mt-3 text-3xl font-bold tracking-tight md:text-4xl",
+      "mt-3 font-bold tracking-tight",
+      as === "h1" ? "text-3xl sm:text-4xl md:text-5xl md:leading-[1.08]" : "text-3xl md:text-4xl",
       theme === "dark" ? "text-white" : "text-neutral-950",
     ]}
   >
     {title}
-  </h2>
+  </HeadingTag>
   {
     description && (
       <p

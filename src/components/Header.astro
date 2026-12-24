@@ -25,6 +25,8 @@ const isActive = (href: string) =>
       <img
         src="/images/logo-as-imprim.jpg"
         alt="Logo A.S IMPRIM"
+        width="48"
+        height="48"
         class="h-12 w-12 shrink-0 object-contain mix-blend-multiply transition-transform group-hover:scale-105"
       />
       <span class="hidden leading-tight sm:block">
@@ -42,6 +44,7 @@ const isActive = (href: string) =>
         navLinks.map((link) => (
           <a
             href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
             class:list={[
               "text-sm font-medium transition-colors",
               isActive(link.href)
@@ -91,6 +94,7 @@ const isActive = (href: string) =>
         navLinks.map((link) => (
           <a
             href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
             class:list={[
               "rounded-md px-3 py-2 text-sm font-medium",
               isActive(link.href)

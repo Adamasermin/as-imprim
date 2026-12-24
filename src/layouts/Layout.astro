@@ -2,16 +2,133 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { SITE_META, SERVICES } from "../data/asImprim";
+
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown>[];
 }
 
 const {
-  title = "A.S IMPRIM | Impression Grand Format, UV-DTF, DTF & Matériels",
-  description = "A.S IMPRIM : votre partenaire de référence en impression grand format, UV-DTF, DTF textile, conception graphique et vente de matériels d'impression avec fidélité des couleurs et accompagnement sur mesure.",
+  title = "A.S IMPRIM | Imprimerie Grand Format, DTF & UV-DTF à Bamako",
+  description = "Imprimerie professionnelle à Bamako (Mali) : impression grand format, transfert UV-DTF 3D, DTF textile, conception graphique et vente de matériels calibrés CMJN.",
+  image = "/images/materiel-showroom.jpg",
+  imageAlt = "Showroom et atelier d'impression A.S IMPRIM à Bamako",
+  type = "website",
+  noindex = false,
+  breadcrumbs = [],
+  structuredData = [],
 } = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.origin.replace(/\/$/, "") : "";
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath === "/" ? "/" : rawPath.replace(/\/+$/, "");
+const canonicalUrl = siteUrl ? `${siteUrl}${normalizedPath}` : "";
+
+const toAbsoluteUrl = (path: string) => {
+  if (/^https?:\/\//i.test(path)) return path;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return siteUrl ? `${siteUrl}${cleanPath}` : cleanPath;
+};
+
+const ogImageUrl = toAbsoluteUrl(image);
+
+const localBusinessSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  ...(siteUrl ? { "@id": `${siteUrl}/#business`, url: siteUrl } : {}),
+  name: SITE_META.name,
+  description:
+    "Impression grand format, transfert UV-DTF 3D, DTF textile haute définition, conception graphique et vente de matériels d'impression à Bamako, Mali.",
+  logo: toAbsoluteUrl("/images/logo-as-imprim.jpg"),
+  image: [
+    toAbsoluteUrl("/images/hero-machines.jpg"),
+    toAbsoluteUrl("/images/materiel-showroom.jpg"),
+  ],
+  telephone: SITE_META.phone,
+  email: SITE_META.email,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bamako",
+    addressCountry: "ML",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "Mali",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "08:30",
+      closes: "18:30",
+    },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: SITE_META.phone,
+    email: SITE_META.email,
+    contactType: "customer service",
+    areaServed: "ML",
+    availableLanguage: ["French"],
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services d'impression A.S IMPRIM",
+    itemListElement: SERVICES.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.subtitle,
+      },
+    })),
+  },
+};
+
+const websiteSchema: Record<string, unknown> | null =
+  normalizedPath === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: SITE_META.name,
+        inLanguage: "fr",
+        ...(siteUrl ? { url: siteUrl } : {}),
+      }
+    : null;
+
+const breadcrumbSchema: Record<string, unknown> | null =
+  breadcrumbs.length > 0 && siteUrl
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          item: toAbsoluteUrl(item.href),
+        })),
+      }
+    : null;
+
+const schemas = [
+  localBusinessSchema,
+  ...(websiteSchema ? [websiteSchema] : []),
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...structuredData,
+];
 ---
 
 <!doctype html>
@@ -19,15 +136,43 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
+    <meta name="theme-color" content="#009fe3" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE_META.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
     <link rel="icon" type="image/jpeg" href="/images/logo-as-imprim.jpg" />
+    <link rel="apple-touch-icon" href="/images/logo-as-imprim.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <title>{title}</title>
+
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
   </head>
 
   <body class="flex min-h-screen flex-col bg-[#fafafa] text-[#0b0f19] antialiased selection:bg-[#009fe3] selection:text-white">

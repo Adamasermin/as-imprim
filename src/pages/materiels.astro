@@ -6,13 +6,20 @@ import { EQUIPMENT } from "../data/asImprim";
 ---
 
 <Layout
-  title="Vente de Matériels & Consommables d'Impression | A.S IMPRIM"
-  description="Imprimantes DTF, UV-DTF, presses à chaud pneumatiques et consommables calibrés avec installation, profils ICC et formation opérateur."
+  title="Vente Imprimantes DTF, UV-DTF & Consommables | A.S IMPRIM"
+  description="Achat d'imprimantes DTF, UV-DTF, presses à chaud pneumatiques et encres calibrées à Bamako, Mali. Installation, profils ICC et formation inclus."
+  image="/images/materiel-showroom.jpg"
+  imageAlt="Showroom imprimantes DTF, UV-DTF et presses à chaud A.S IMPRIM"
+  breadcrumbs={[
+    { name: "Accueil", href: "/" },
+    { name: "Matériels", href: "/materiels" },
+  ]}
 >
   <section class="border-b border-neutral-200 bg-white py-14">
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <SectionHeading
+          as="h1"
           eyebrow="Pôle Équipement & SAV"
           title="Des machines fiables, calibrées pour produire"
           description="Nous utilisons chaque jour les machines et encres que nous vendons : installation, profils ICC et formation inclus."
@@ -38,6 +45,11 @@ import { EQUIPMENT } from "../data/asImprim";
           <img
             src="/images/materiel-showroom.jpg"
             alt="Showroom équipements d'impression DTF, UV-DTF et presses à chaud"
+            width="1376"
+            height="768"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
             class="aspect-[16/10] w-full object-cover"
           />
         </div>

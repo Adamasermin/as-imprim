@@ -6,12 +6,19 @@ import { SERVICES, SEGMENTS } from "../data/asImprim";
 ---
 
 <Layout
-  title="Services d'impression & conception | A.S IMPRIM"
-  description="Impression grand format, transfert UV-DTF 3D, DTF textile haute définition et conception graphique prépresse avec accompagnement personnalisé."
+  title="Services d'Impression Grand Format, DTF & UV-DTF | A.S IMPRIM"
+  description="Découvrez nos services d'impression à Bamako : grand format, bâches, vinyles, UV-DTF 3D sur objets, DTF textile et conception graphique prépresse."
+  image="/images/grand-format-detail.jpg"
+  imageAlt="Services d'impression grand format, UV-DTF et DTF textile A.S IMPRIM"
+  breadcrumbs={[
+    { name: "Accueil", href: "/" },
+    { name: "Services", href: "/services" },
+  ]}
 >
   <section class="border-b border-neutral-200 bg-white py-12">
     <div class="mx-auto max-w-7xl px-6">
       <SectionHeading
+        as="h1"
         eyebrow="Nos savoir-faire"
         title="Chaque procédé illustré"
         description="Choisissez votre technique selon la matière, la quantité et l'usage final."

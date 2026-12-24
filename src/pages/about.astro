@@ -6,8 +6,14 @@ import { METHODOLOGY_STEPS } from "../data/asImprim";
 ---
 
 <Layout
-  title="À propos & Notre Atelier | A.S IMPRIM"
-  description="A.S IMPRIM à Bamako : parc machines calibré CMJN, fidélité des couleurs et accompagnement visuel sur mesure."
+  title="À Propos & Atelier d'Impression à Bamako | A.S IMPRIM"
+  description="A.S IMPRIM à Bamako, Mali : parc machines calibré CMJN, profils ICC, contrôle colorimétrique rigoureux et accompagnement visuel sur mesure."
+  image="/images/hero-machines.jpg"
+  imageAlt="Parc machines grand format et atelier d'impression A.S IMPRIM à Bamako"
+  breadcrumbs={[
+    { name: "Accueil", href: "/" },
+    { name: "À propos", href: "/about" },
+  ]}
 >
   <section class="border-b border-neutral-200 bg-white py-14">
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12">
@@ -15,9 +21,12 @@ import { METHODOLOGY_STEPS } from "../data/asImprim";
         <img
           src="/images/logo-as-imprim.jpg"
           alt="Logo officiel A.S IMPRIM"
+          width="80"
+          height="80"
           class="mb-5 h-20 w-20 rounded-2xl border border-neutral-200 bg-white p-1.5 object-contain"
         />
         <SectionHeading
+          as="h1"
           eyebrow="Notre identité"
           title="La précision couleur, preuve à l'appui"
           description="Chez A.S IMPRIM, chaque visuel passe par une vérification technique et une calibration dédiée avant d'aller en production."
@@ -41,6 +50,11 @@ import { METHODOLOGY_STEPS } from "../data/asImprim";
           <img
             src="/images/hero-machines.jpg"
             alt="Parc machines grand format et impression CMJN A.S IMPRIM"
+            width="840"
+            height="630"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
             class="aspect-[16/9] w-full object-cover"
           />
         </div>
